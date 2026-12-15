@@ -18,8 +18,8 @@
 
 ## Decisions
 - **Tables**: 10 tables — two for 2, four for 4, three for 6 and one for 8 guests (table 10).
-- **Busy times (mock)**: on Saturdays every table is taken from 18:00 to 20:00; on Fridays every
-  table except table 7 (4 seats) is taken at 18:30–19:30. So "Friday 19:00, 4 guests" succeeds with
+- **Busy times (mock)**: on Saturdays every table has a booking at 19:00; on Fridays every
+  table except table 7 (4 seats) has a booking at 19:00. With 2-hour visits this blocks 17:30–20:30. So "Friday 19:00, 4 guests" succeeds with
   table 7, as in the user flow, and "Saturday 19:00" shows the no-table path.
 - A visit lasts 2 hours: a table is busy if another booking starts less than 2 hours before or after.
 - `findFreeTable` returns the smallest free table that fits the guests (keeps big tables for big groups).

@@ -4,12 +4,13 @@ import { SymbolView } from 'expo-symbols';
 import { ColorValue } from 'react-native';
 
 import { Colors } from '@/constants/theme';
+import { BookingProvider } from '@/state/booking-context';
 
 // Tab bar: Home · Menu · My bookings. Every tab has its own stack of screens,
 // so the tab bar stays visible on every screen (as in docs/wireframes/).
 export default function RootLayout() {
   return (
-    <>
+    <BookingProvider>
       <StatusBar style="light" />
       <Tabs
         screenOptions={{
@@ -45,7 +46,7 @@ export default function RootLayout() {
           }}
         />
       </Tabs>
-    </>
+    </BookingProvider>
   );
 }
 
