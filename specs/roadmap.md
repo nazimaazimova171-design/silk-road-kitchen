@@ -18,11 +18,11 @@ and merged on its own. The order follows the user flow in
 - [x] Dish details screen (photo, description, cooking time, price)
 
 ## Phase 3 — Book a table
-- [ ] Mock tables and other guests' bookings (`src/data/tables.ts`)
-- [ ] Booking service: `findFreeTable`, `suggestTimes`, `createBooking`, as in the sequence diagram
-- [ ] Book a table screen: date chips, time chips, guests stepper, name and phone
-- [ ] "Check availability": table found → "Continue"; no free table → nearest free times (decision in the user flow)
-- [ ] Booking confirmed screen with confirmation number (booking without pre-order)
+- [x] Mock tables and other guests' bookings (`src/data/tables.ts`)
+- [x] Booking service: `findFreeTable`, `suggestTimes`, `createBooking`, as in the sequence diagram
+- [x] Book a table screen: date chips, time chips, guests stepper, name and phone
+- [x] "Check availability": table found → "Continue"; no free table → nearest free times (decision in the user flow)
+- [x] Booking confirmed screen with confirmation number (booking without pre-order)
 
 ## Phase 4 — Pre-order
 - [ ] `PreOrder` and `OrderItem` functions: `subtotal`, `total`, `cookingStartTime`
