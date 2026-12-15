@@ -5,8 +5,10 @@ import { BigButton } from '@/components/big-button';
 import { Screen } from '@/components/screen';
 import { Card, InfoRow } from '@/components/ui';
 import { Colors, FontSize, Spacing } from '@/constants/theme';
+import { getMenuItem } from '@/data/menu';
+import { cookingStartTime, subtotal, total } from '@/models/pre-order';
 import { useBookings } from '@/state/booking-context';
-import { formatDateLong } from '@/utils/format';
+import { formatDateLong, formatPrice } from '@/utils/format';
 
 // Booking confirmed, as in docs/wireframes/06-booking-confirmed.png
 export default function BookingConfirmedScreen() {
@@ -46,6 +48,25 @@ export default function BookingConfirmedScreen() {
         <InfoRow label="Time" value={booking.time} />
         <InfoRow label="Guests" value={`${booking.guests} · Table ${booking.tableNumber}`} />
       </Card>
+
+      {booking.preOrder ? (
+        <Card>
+          <Text style={styles.cardTitle}>Your pre-order</Text>
+          {booking.preOrder.items.map((item) => (
+            <InfoRow
+              key={item.menuItemId}
+              label={`${item.quantity} × ${getMenuItem(item.menuItemId)?.name ?? ''}`}
+              value={formatPrice(subtotal(item))}
+            />
+          ))}
+          <View style={styles.line} />
+          <InfoRow label="Total" value={formatPrice(total(booking.preOrder))} />
+          <Text style={styles.kitchen}>
+            The kitchen starts cooking at {cookingStartTime(booking.time, booking.preOrder)}.
+            You pay in the restaurant.
+          </Text>
+        </Card>
+      ) : null}
     </Screen>
   );
 }
@@ -79,6 +100,20 @@ const styles = StyleSheet.create({
     fontSize: FontSize.large,
     fontWeight: '800',
     color: Colors.primary,
+  },
+  cardTitle: {
+    fontSize: FontSize.large,
+    fontWeight: '800',
+    color: Colors.text,
+  },
+  line: {
+    height: 1,
+    backgroundColor: Colors.border,
+  },
+  kitchen: {
+    fontSize: FontSize.small,
+    fontWeight: '600',
+    color: Colors.turquoise,
   },
   text: {
     fontSize: FontSize.body,
