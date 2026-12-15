@@ -1,18 +1,60 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { Tabs } from 'expo-router/js-tabs';
+import { StatusBar } from 'expo-status-bar';
+import { SymbolView } from 'expo-symbols';
+import { ColorValue } from 'react-native';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+import { Colors } from '@/constants/theme';
 
-SplashScreen.preventAutoHideAsync();
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+// Tab bar: Home · Menu · My bookings. Every tab has its own stack of screens,
+// so the tab bar stays visible on every screen (as in docs/wireframes/).
+export default function RootLayout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <>
+      <StatusBar style="light" />
+      <Tabs
+        screenOptions={{
+          headerShown: false,
+          tabBarActiveTintColor: Colors.primary,
+          tabBarInactiveTintColor: Colors.textMuted,
+          tabBarLabelStyle: { fontSize: 14, fontWeight: '600' },
+          tabBarStyle: { height: 72, paddingTop: 6, paddingBottom: 10, backgroundColor: Colors.card },
+        }}>
+        <Tabs.Screen
+          name="(home)"
+          options={{
+            title: 'Home',
+            tabBarIcon: ({ color }) => <TabIcon ios="house.fill" android="home" color={color} />,
+          }}
+        />
+        <Tabs.Screen
+          name="menu"
+          options={{
+            title: 'Menu',
+            tabBarIcon: ({ color }) => (
+              <TabIcon ios="fork.knife" android="restaurant_menu" color={color} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="bookings"
+          options={{
+            title: 'My bookings',
+            tabBarIcon: ({ color }) => (
+              <TabIcon ios="calendar" android="event_note" color={color} />
+            ),
+          }}
+        />
+      </Tabs>
+    </>
   );
+}
+
+type TabIconProps = {
+  ios: 'house.fill' | 'fork.knife' | 'calendar';
+  android: 'home' | 'restaurant_menu' | 'event_note';
+  color: ColorValue;
+};
+
+function TabIcon({ ios, android, color }: TabIconProps) {
+  return <SymbolView name={{ ios, android, web: android }} tintColor={color} size={28} />;
 }

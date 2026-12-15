@@ -5,10 +5,10 @@ and merged on its own. The order follows the user flow in
 `docs/wireframes/user-flow.png`.
 
 ## Phase 1 — Home screen
-- [ ] Remove the example code of the Expo template (`npm run reset-project`)
-- [ ] Theme tokens: brand colours, font sizes, 56 px buttons (`src/constants/theme.ts`)
-- [ ] Tab bar with Home, Menu and My Bookings
-- [ ] Home screen as in `docs/wireframes/01-home.png`: restaurant name, photo, opening
+- [x] Remove the example code of the Expo template (`npm run reset-project`)
+- [x] Theme tokens: brand colours, font sizes, 56 px buttons (`src/constants/theme.ts`)
+- [x] Tab bar with Home, Menu and My Bookings
+- [x] Home screen as in `docs/wireframes/01-home.png`: restaurant name, photo, opening
       hours, "Book a table" and "View menu" buttons
 
 ## Phase 2 — Menu
