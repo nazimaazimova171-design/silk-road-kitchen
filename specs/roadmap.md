@@ -12,10 +12,10 @@ and merged on its own. The order follows the user flow in
       hours, "Book a table" and "View menu" buttons
 
 ## Phase 2 — Menu
-- [ ] Types from the class diagram (`src/models/types.ts`)
-- [ ] Mock data for menu items, following the `MenuItem` class
-- [ ] Menu screen grouped by category, with photo, name and price in UZS
-- [ ] Dish details screen (photo, description, cooking time, price)
+- [x] Types from the class diagram (`src/models/types.ts`)
+- [x] Mock data for menu items, following the `MenuItem` class
+- [x] Menu screen grouped by category, with photo, name and price in UZS
+- [x] Dish details screen (photo, description, cooking time, price)
 
 ## Phase 3 — Book a table
 - [ ] Mock tables and other guests' bookings (`src/data/tables.ts`)
