@@ -32,10 +32,10 @@ and merged on its own. The order follows the user flow in
 - [x] Confirm sends the pre-order to the (mock) kitchen; confirmation shows the dishes
 
 ## Phase 5 — My Bookings
-- [ ] Save bookings on the phone with AsyncStorage
-- [ ] My bookings screen: upcoming and past bookings with status and pre-order summary
-- [ ] Cancel a booking (with a second "Yes, cancel" tap)
-- [ ] Remember the guest's name and phone for the next booking
+- [x] Save bookings on the phone with AsyncStorage
+- [x] My bookings screen: upcoming and past bookings with status and pre-order summary
+- [x] Cancel a booking (with a second "Yes, cancel" tap)
+- [x] Remember the guest's name and phone for the next booking
 
 Later (not planned yet): online payment, reviews, loyalty points, a kitchen
 screen for Malika, a real server, Uzbek and Russian languages.
