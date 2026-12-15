@@ -8,6 +8,7 @@ import { Screen } from '@/components/screen';
 import { Stepper } from '@/components/stepper';
 import { Field, SectionLabel } from '@/components/ui';
 import { Colors, FontSize, Spacing } from '@/constants/theme';
+import { canPreOrder } from '@/models/pre-order';
 import { Table } from '@/models/types';
 import { createBooking, findFreeTable, suggestTimes } from '@/services/booking-service';
 import { useBookings } from '@/state/booking-context';
@@ -18,14 +19,17 @@ type Availability = { kind: 'free'; table: Table } | { kind: 'none'; times: stri
 
 // Book a table, as in docs/wireframes/04-book-a-table.png and 08-no-free-table.png
 export default function BookTableScreen() {
-  const { bookings, customer, setCustomer, addBooking } = useBookings();
+  const { bookings, customer, draft, setCustomer, addBooking, startDraft, clearDraft } = useBookings();
 
   // Today if there are still times left, otherwise tomorrow.
   const dates = bookableDates().filter((d) => timeSlots(d).length > 0);
-  const [date, setDate] = useState(dates[0]);
+  // If the guest comes back from the pre-order, start from the draft.
+  const [date, setDate] = useState(draft && dates.includes(draft.date) ? draft.date : dates[0]);
   const slots = timeSlots(date);
-  const [time, setTime] = useState(slots.includes('19:00') ? '19:00' : slots[0]);
-  const [guests, setGuests] = useState(2);
+  const [time, setTime] = useState(
+    draft && slots.includes(draft.time) ? draft.time : slots.includes('19:00') ? '19:00' : slots[0],
+  );
+  const [guests, setGuests] = useState(draft ? draft.guests : 2);
   const [name, setName] = useState(customer.name);
   const [phone, setPhone] = useState(customer.phone);
   const [errors, setErrors] = useState<{ name?: string; phone?: string }>({});
@@ -72,9 +76,17 @@ export default function BookTableScreen() {
     setAvailability(table ? { kind: 'free', table } : null);
   }
 
+  // Table is free -> go on to the pre-order (Phase 4)
+  function continueToPreOrder(table: Table) {
+    startDraft({ date, time, guests, table, customer: { name: name.trim(), phone: phone.trim() } });
+    router.push('/pre-order');
+  }
+
+  // Booking without dishes
   function confirmBooking(table: Table) {
     const booking = createBooking({ name: name.trim(), phone: phone.trim() }, table, date, time, guests);
     addBooking(booking);
+    clearDraft();
     // replace: "back" must not return to the filled form
     router.replace({ pathname: '/confirmed', params: { id: booking.id } });
   }
@@ -89,6 +101,7 @@ export default function BookTableScreen() {
           guests={guests}
           onCheck={checkAvailability}
           onConfirm={confirmBooking}
+          onPreOrder={continueToPreOrder}
           onSuggestedTime={chooseSuggestedTime}
         />
       }>
@@ -149,6 +162,7 @@ type FooterProps = {
   guests: number;
   onCheck: () => void;
   onConfirm: (table: Table) => void;
+  onPreOrder: (table: Table) => void;
   onSuggestedTime: (time: string) => void;
 };
 
@@ -169,7 +183,24 @@ function AvailabilityFooter(props: FooterProps) {
         <Text style={styles.summary}>
           {formatDateShort(date)} · {time} · {guests} {guests === 1 ? 'guest' : 'guests'}
         </Text>
-        <BigButton title="Confirm booking" onPress={() => props.onConfirm(availability.table)} />
+        {canPreOrder(date, time) ? (
+          <>
+            <BigButton
+              title="Continue to pre-order"
+              onPress={() => props.onPreOrder(availability.table)}
+            />
+            <BigButton
+              title="Book without pre-order"
+              variant="secondary"
+              onPress={() => props.onConfirm(availability.table)}
+            />
+          </>
+        ) : (
+          <>
+            <Text style={styles.summary}>Pre-orders close 2 hours before your visit.</Text>
+            <BigButton title="Confirm booking" onPress={() => props.onConfirm(availability.table)} />
+          </>
+        )}
       </>
     );
   }

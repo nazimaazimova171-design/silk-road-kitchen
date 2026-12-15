@@ -25,11 +25,11 @@ and merged on its own. The order follows the user flow in
 - [x] Booking confirmed screen with confirmation number (booking without pre-order)
 
 ## Phase 4 — Pre-order
-- [ ] `PreOrder` and `OrderItem` functions: `subtotal`, `total`, `cookingStartTime`
-- [ ] Pre-order screen: dishes with − / + steppers, total in UZS, kitchen start time
-- [ ] "Add to pre-order" on the Dish details screen
-- [ ] 2-hour rule: pre-order only if the booking is at least 2 hours away
-- [ ] Confirm sends the pre-order to the (mock) kitchen; confirmation shows the dishes
+- [x] `PreOrder` and `OrderItem` functions: `subtotal`, `total`, `cookingStartTime`
+- [x] Pre-order screen: dishes with − / + steppers, total in UZS, kitchen start time
+- [x] "Add to pre-order" on the Dish details screen
+- [x] 2-hour rule: pre-order only if the booking is at least 2 hours away
+- [x] Confirm sends the pre-order to the (mock) kitchen; confirmation shows the dishes
 
 ## Phase 5 — My Bookings
 - [ ] Save bookings on the phone with AsyncStorage

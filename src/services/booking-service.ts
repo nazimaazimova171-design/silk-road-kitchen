@@ -3,8 +3,10 @@
 
 import { BusySlot, otherGuestsBookings, TABLES } from '@/data/tables';
 import { confirm } from '@/models/booking';
+import { cookingStartTime } from '@/models/pre-order';
 import { fits, isFree } from '@/models/table';
-import { Booking, Customer, Table } from '@/models/types';
+import { Booking, Customer, OrderItem, Table } from '@/models/types';
+import { sendPreOrder } from '@/services/kitchen';
 import { minutesOf, timeSlots } from '@/utils/format';
 
 // Bookings of other guests + our own bookings that are not cancelled.
@@ -54,14 +56,16 @@ export function makeConfirmationNumber(): string {
   return 'SRK-' + String(1000 + Math.floor(Math.random() * 9000));
 }
 
-// Message 8: createBooking(customer, table, date, time, guests).
-// Messages 9 and 12: the booking is created as "requested" and confirmed at once.
+// Message 8: createBooking(customer, table, date, time, guests, dishes).
+// 9: the booking is created as "requested"; 10: its pre-order is added (only if there are dishes);
+// 11: the pre-order is sent to the kitchen; 12: the booking is confirmed.
 export function createBooking(
   customer: Customer,
   table: Table,
   date: string,
   time: string,
   guests: number,
+  items: OrderItem[] = [],
 ): Booking {
   const booking: Booking = {
     id: String(Date.now()),
@@ -73,5 +77,12 @@ export function createBooking(
     guests,
     status: 'requested',
   };
+
+  const dishes = items.filter((item) => item.quantity > 0);
+  if (dishes.length > 0) {
+    booking.preOrder = { items: dishes, createdAt: new Date().toISOString() };
+    sendPreOrder(booking, cookingStartTime(time, booking.preOrder));
+  }
+
   return confirm(booking);
 }
